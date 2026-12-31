@@ -1,0 +1,1317 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#05140e">
+    <meta name="description" content="Рассвет — будильник для Android. Скачайте последнюю версию или выберите нужную из истории.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230a2d20'/%3E%3Ccircle cx='32' cy='36' r='14' fill='%23f3c86a'/%3E%3Cpath d='M10 48h44M32 8v7M13 16l5 5M51 16l-5 5' stroke='%23ffdd9b' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+    <title>Рассвет — скачать будильник для Android</title>
+    <style>
+        :root {
+            --bg: #05140e;
+            --surface: rgba(15, 42, 31, 0.86);
+            --surface-solid: #0f2a1f;
+            --surface-high: #173b2d;
+            --stroke: rgba(255, 255, 255, 0.1);
+            --stroke-strong: rgba(243, 200, 106, 0.32);
+            --text: #fff8e9;
+            --muted: #c9d8ca;
+            --dim: #91a99b;
+            --gold: #f3c86a;
+            --gold-soft: #ffdd9b;
+            --gold-deep: #d9a84a;
+            --red: #e25353;
+            --blue: #6fa8ff;
+            --mint: #8fe4bb;
+            --danger: #ff9b9b;
+            --shadow: 0 30px 80px rgba(0, 0, 0, 0.34);
+            --sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+            --mono: "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            color-scheme: dark;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+            background:
+                radial-gradient(circle at 88% -5%, rgba(243, 200, 106, 0.18), transparent 30rem),
+                radial-gradient(circle at 0% 37%, rgba(30, 122, 82, 0.25), transparent 36rem),
+                var(--bg);
+            color: var(--text);
+            font-family: var(--sans);
+            font-size: 16px;
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+            background-size: 72px 72px;
+            -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 72%);
+            mask-image: linear-gradient(to bottom, #000 0%, transparent 72%);
+        }
+
+        a {
+            color: inherit;
+        }
+
+        button,
+        a {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        code {
+            font-family: var(--mono);
+        }
+
+        .wrap {
+            width: min(100% - 40px, 1040px);
+            margin: 0 auto;
+        }
+
+        .hero {
+            position: relative;
+            padding: 28px 0 68px;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: -420px;
+            right: -180px;
+            width: 700px;
+            height: 700px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(243, 200, 106, 0.25) 0%, rgba(30, 122, 82, 0.16) 42%, transparent 69%);
+            pointer-events: none;
+        }
+
+        .topbar {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+        }
+
+        .brand svg {
+            width: 36px;
+            height: 36px;
+            flex: 0 0 36px;
+        }
+
+        .repo-link {
+            color: var(--dim);
+            font-size: 12px;
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: color 150ms ease, border-color 150ms ease;
+        }
+
+        .repo-link:hover {
+            color: var(--gold);
+            border-color: rgba(243, 200, 106, 0.4);
+        }
+
+        .repo-link:focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 4px;
+            border-radius: 4px;
+        }
+
+        .hero-grid {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+            align-items: center;
+            gap: 28px;
+            margin-top: 56px;
+        }
+
+        .eyebrow {
+            margin: 0 0 12px;
+            color: var(--gold);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.17em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            max-width: 650px;
+            margin: 0;
+            font-size: clamp(42px, 7vw, 76px);
+            font-weight: 700;
+            line-height: 0.99;
+            letter-spacing: -0.055em;
+        }
+
+        h1 span {
+            color: var(--gold);
+        }
+
+        .lede {
+            max-width: 560px;
+            margin: 24px 0 0;
+            color: var(--muted);
+            font-size: clamp(15px, 2vw, 17px);
+            line-height: 1.65;
+        }
+
+        .hero-points {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin: 26px 0 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .hero-points li {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 11px;
+            border: 1px solid var(--stroke);
+            border-radius: 999px;
+            background: rgba(5, 20, 14, 0.42);
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .hero-points svg {
+            width: 13px;
+            height: 13px;
+            color: var(--gold);
+        }
+
+        .hero-art {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .hero-art svg {
+            display: block;
+            width: min(100%, 360px);
+            height: auto;
+            filter: drop-shadow(0 30px 50px rgba(0, 0, 0, 0.3));
+        }
+
+        main {
+            position: relative;
+            z-index: 2;
+            padding-bottom: 30px;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        .status {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            min-height: 74px;
+            margin-bottom: 22px;
+            padding: 16px 20px;
+            border: 1px solid var(--stroke);
+            border-radius: 20px;
+            background: rgba(15, 42, 31, 0.62);
+            color: var(--muted);
+            text-align: center;
+        }
+
+        .status.is-error {
+            flex-wrap: wrap;
+            border-color: rgba(255, 155, 155, 0.28);
+            background: rgba(120, 40, 40, 0.2);
+            color: #ffd1d1;
+        }
+
+        .status.is-error .spinner {
+            display: none;
+        }
+
+        .spinner {
+            width: 17px;
+            height: 17px;
+            flex: 0 0 17px;
+            border: 2px solid rgba(255, 255, 255, 0.22);
+            border-top-color: var(--gold);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .status a,
+        .status button {
+            color: var(--gold);
+        }
+
+        .status button {
+            min-height: 36px;
+            padding: 6px 13px;
+            border: 1px solid rgba(243, 200, 106, 0.35);
+            border-radius: 999px;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .status button:hover {
+            background: rgba(243, 200, 106, 0.1);
+        }
+
+        .status a {
+            text-underline-offset: 3px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section-head {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 14px;
+        }
+
+        .section-head h2 {
+            margin: 0;
+            font-size: clamp(26px, 3.4vw, 36px);
+            line-height: 1.1;
+            letter-spacing: -0.035em;
+        }
+
+        .section-head p {
+            max-width: 420px;
+            margin: 0 0 5px;
+            color: var(--dim);
+            font-size: 13px;
+            line-height: 1.55;
+            text-align: right;
+        }
+
+        .card {
+            border: 1px solid var(--stroke);
+            border-radius: 26px;
+            background:
+                linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.012)),
+                var(--surface);
+            box-shadow: var(--shadow);
+            -webkit-backdrop-filter: blur(14px);
+            backdrop-filter: blur(14px);
+        }
+
+        .latest-card {
+            padding: clamp(20px, 3.4vw, 34px);
+            border-color: var(--stroke-strong);
+            background:
+                radial-gradient(circle at 92% 0%, rgba(243, 200, 106, 0.1), transparent 22rem),
+                linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.018)),
+                var(--surface);
+        }
+
+        .latest-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 22px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 10px;
+            padding: 5px 10px;
+            border: 1px solid rgba(243, 200, 106, 0.3);
+            border-radius: 999px;
+            background: rgba(243, 200, 106, 0.1);
+            color: var(--gold);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.07em;
+            text-transform: uppercase;
+        }
+
+        .badge svg {
+            width: 12px;
+            height: 12px;
+        }
+
+        .latest-card h3 {
+            margin: 0;
+            font-size: clamp(32px, 4.5vw, 50px);
+            line-height: 1.05;
+            letter-spacing: -0.045em;
+        }
+
+        .meta {
+            margin: 8px 0 0;
+            color: var(--dim);
+            font-size: 13px;
+            line-height: 1.55;
+        }
+
+        .latest-action {
+            display: flex;
+            flex: 0 0 auto;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 8px;
+            min-width: 220px;
+        }
+
+        .btn {
+            display: inline-flex;
+            min-height: 50px;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            padding: 12px 20px;
+            border: 1px solid transparent;
+            border-radius: 16px;
+            outline: none;
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 1.3;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 150ms ease, background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+        }
+
+        .btn svg {
+            flex: 0 0 18px;
+            width: 18px;
+            height: 18px;
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn:focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 3px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ffdc9a, var(--gold) 57%, #eab254);
+            box-shadow: 0 14px 34px rgba(243, 200, 106, 0.18);
+            color: #2a1b05;
+        }
+
+        .btn-secondary {
+            border-color: rgba(243, 200, 106, 0.32);
+            background: rgba(243, 200, 106, 0.06);
+            color: var(--gold);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(243, 200, 106, 0.11);
+        }
+
+        .action-note {
+            margin: 0;
+            color: var(--dim);
+            font-size: 11.5px;
+            line-height: 1.45;
+            text-align: center;
+        }
+
+        .divider {
+            height: 1px;
+            margin: 24px 0 21px;
+            background: var(--stroke);
+        }
+
+        .notes-title {
+            margin: 0 0 10px;
+            color: var(--gold);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+
+        .notes p {
+            margin: 0 0 8px;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.65;
+            white-space: pre-line;
+        }
+
+        .notes p:last-child {
+            margin-bottom: 0;
+        }
+
+        .details {
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid var(--stroke);
+        }
+
+        .details summary {
+            color: var(--dim);
+            font-size: 12.5px;
+            cursor: pointer;
+            list-style-position: outside;
+            margin-left: 17px;
+            transition: color 150ms ease;
+        }
+
+        .details summary:hover {
+            color: var(--gold);
+        }
+
+        .details summary:focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 4px;
+            border-radius: 4px;
+        }
+
+        .details summary::marker {
+            color: var(--gold);
+        }
+
+        .facts {
+            display: grid;
+            gap: 8px;
+            margin: 16px 0 0;
+        }
+
+        .facts div {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.055);
+        }
+
+        .facts dt {
+            color: var(--dim);
+            font-size: 12px;
+        }
+
+        .facts dd {
+            margin: 0;
+            color: var(--muted);
+            font-family: var(--mono);
+            font-size: 12px;
+            text-align: right;
+        }
+
+        .hash-label {
+            margin: 15px 0 7px;
+            color: var(--dim);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .hash-code {
+            display: block;
+            padding: 11px 12px;
+            border: 1px solid rgba(255, 255, 255, 0.075);
+            border-radius: 12px;
+            background: rgba(3, 13, 9, 0.58);
+            color: #d7e7d9;
+            font-size: 11px;
+            line-height: 1.65;
+            overflow-wrap: anywhere;
+            user-select: all;
+        }
+
+        .version-list {
+            display: grid;
+            gap: 14px;
+        }
+
+        .version-card {
+            padding: 20px 22px;
+        }
+
+        .version-row {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .version-card h3 {
+            margin: 0;
+            font-size: 24px;
+            line-height: 1.15;
+            letter-spacing: -0.025em;
+        }
+
+        .version-card h3 span {
+            color: var(--gold);
+        }
+
+        .version-card .meta {
+            margin-top: 5px;
+        }
+
+        .version-action {
+            display: flex;
+            flex: 0 0 auto;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 6px;
+            min-width: 170px;
+        }
+
+        .version-action .btn {
+            min-height: 44px;
+            padding: 10px 16px;
+            border-radius: 14px;
+        }
+
+        .version-card .details {
+            margin-top: 14px;
+            padding-top: 12px;
+        }
+
+        .version-card .notes {
+            margin-top: 12px;
+        }
+
+        .no-older {
+            padding: 24px;
+            border: 1px dashed var(--stroke);
+            border-radius: 22px;
+            color: var(--dim);
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .notice {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-top: 16px;
+            padding: 15px 17px;
+            border: 1px solid rgba(243, 200, 106, 0.2);
+            border-radius: 18px;
+            background: rgba(243, 200, 106, 0.055);
+            color: var(--muted);
+            font-size: 12.5px;
+            line-height: 1.6;
+        }
+
+        .notice svg {
+            flex: 0 0 18px;
+            width: 18px;
+            height: 18px;
+            margin-top: 2px;
+            color: var(--gold);
+        }
+
+        .installation {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 34px;
+        }
+
+        .install-card {
+            padding: 22px;
+            border: 1px solid var(--stroke);
+            border-radius: 22px;
+            background: rgba(15, 42, 31, 0.55);
+        }
+
+        .install-card h3 {
+            margin: 0 0 8px;
+            font-size: 17px;
+            letter-spacing: -0.01em;
+        }
+
+        .install-card p {
+            margin: 0 0 9px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.65;
+        }
+
+        .install-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .install-card code {
+            padding: 2px 5px;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.065);
+            color: #e9e1d1;
+            font-size: 11px;
+            overflow-wrap: anywhere;
+        }
+
+        .footer {
+            padding: 22px 0 36px;
+            color: var(--dim);
+            font-size: 11.5px;
+            text-align: center;
+        }
+
+        .footer a {
+            color: var(--muted);
+            text-decoration-color: rgba(201, 216, 202, 0.35);
+            text-underline-offset: 3px;
+        }
+
+        .footer a:hover {
+            color: var(--gold);
+        }
+
+        noscript {
+            display: block;
+            max-width: 700px;
+            margin: 24px auto;
+            padding: 18px 20px;
+            border: 1px solid rgba(243, 200, 106, 0.28);
+            border-radius: 18px;
+            background: rgba(243, 200, 106, 0.07);
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 760px) {
+            .wrap {
+                width: min(100% - 28px, 1040px);
+            }
+
+            .hero {
+                padding-top: 20px;
+                padding-bottom: 34px;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr;
+                margin-top: 42px;
+            }
+
+            .hero-art {
+                display: none;
+            }
+
+            .hero-points {
+                margin-top: 20px;
+            }
+
+            .section-head {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .section-head p {
+                text-align: left;
+            }
+
+            .latest-top,
+            .version-row {
+                align-items: stretch;
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .latest-action,
+            .version-action {
+                width: 100%;
+                min-width: 0;
+            }
+
+            .latest-card,
+            .version-card {
+                padding: 20px;
+            }
+
+            .installation {
+                grid-template-columns: 1fr;
+                margin-top: 24px;
+            }
+
+            .repo-link {
+                font-size: 11px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+<header class="hero">
+    <div class="wrap">
+        <div class="topbar">
+            <div class="brand">
+                <svg viewBox="0 0 40 40" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="brandSun" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#FFD79A"/>
+                            <stop offset="1" stop-color="#FF8E60"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="20" cy="21" r="10" fill="url(#brandSun)"/>
+                    <path d="M4 31h32M20 4v5M6.8 11.8l3.6 3.6M33.2 11.8l-3.6 3.6" fill="none" stroke="#FFB45F" stroke-width="2" stroke-linecap="round" opacity=".88"/>
+                </svg>
+                <span>РАССВЕТ</span>
+            </div>
+            <a class="repo-link" href="https://github.com/donatellobo2012-eng/rassvet-updates" target="_blank" rel="noopener">Файлы на GitHub ↗</a>
+        </div>
+
+        <div class="hero-grid">
+            <div>
+                <p class="eyebrow">Будильник для Android</p>
+                <h1>Скачайте<br><span>свой «Рассвет»</span></h1>
+                <p class="lede">
+                    Здесь всегда лежит последняя версия приложения, а ниже — предыдущие.
+                    Установите новую вручную или обновите уже установленный будильник прямо из его настроек.
+                </p>
+                <ul class="hero-points">
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>
+                        Android 6.0 и новее
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>
+                        Обновления по воздуху
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>
+                        Без рекламы
+                    </li>
+                </ul>
+            </div>
+
+            <div class="hero-art" aria-hidden="true">
+                <svg viewBox="0 0 360 430">
+                    <defs>
+                        <radialGradient id="treeGlow" cx="50%" cy="42%" r="58%">
+                            <stop offset="0" stop-color="#F3C86A" stop-opacity=".24"/>
+                            <stop offset=".58" stop-color="#1E7A52" stop-opacity=".12"/>
+                            <stop offset="1" stop-color="#0B2B1E" stop-opacity="0"/>
+                        </radialGradient>
+                    </defs>
+                    <circle cx="180" cy="212" r="188" fill="url(#treeGlow)"/>
+                    <g fill="#FFF8E1">
+                        <circle cx="46" cy="126" r="2" opacity=".65"/>
+                        <circle cx="91" cy="58" r="1.5" opacity=".5"/>
+                        <circle cx="302" cy="98" r="2.2" opacity=".58"/>
+                        <circle cx="334" cy="230" r="1.4" opacity=".55"/>
+                        <circle cx="24" cy="292" r="1.8" opacity=".4"/>
+                        <circle cx="282" cy="45" r="1.4" opacity=".5"/>
+                        <circle cx="238" cy="342" r="1.6" opacity=".55"/>
+                        <circle cx="67" cy="374" r="1.5" opacity=".45"/>
+                    </g>
+                    <rect x="168" y="392" width="24" height="34" rx="4" fill="#4A321C"/>
+                    <polygon points="180,283 328,430 32,430" fill="#0A2D20"/>
+                    <polygon points="180,196 299,350 61,350" fill="#0E3A28"/>
+                    <polygon points="180,126 267,269 93,269" fill="#124A33"/>
+                    <polygon points="180,65 233,190 127,190" fill="#176044"/>
+                    <polygon points="180,18 190,45 218,47 197,65 203,92 180,77 157,92 163,65 142,47 170,45" fill="#F4C75C"/>
+                    <g>
+                        <circle cx="108" cy="389" r="12" fill="#6FA8FF"/>
+                        <circle cx="104" cy="385" r="3.4" fill="#DFF0FF" opacity=".68"/>
+                        <circle cx="265" cy="375" r="12" fill="#E25353"/>
+                        <circle cx="261" cy="371" r="3.4" fill="#FFE0DA" opacity=".7"/>
+                        <circle cx="222" cy="408" r="10" fill="#F4C75C"/>
+                        <circle cx="149" cy="343" r="12" fill="#F4C75C"/>
+                        <circle cx="145" cy="339" r="3.4" fill="#FFF3CF" opacity=".7"/>
+                        <circle cx="88" cy="326" r="11" fill="#6FA8FF"/>
+                        <circle cx="84" cy="322" r="3.1" fill="#DFF0FF" opacity=".68"/>
+                        <circle cx="261" cy="305" r="11" fill="#E25353"/>
+                        <circle cx="257" cy="301" r="3.1" fill="#FFE0DA" opacity=".7"/>
+                        <circle cx="203" cy="326" r="10" fill="#6FA8FF"/>
+                        <circle cx="128" cy="249" r="11" fill="#E25353"/>
+                        <circle cx="124" cy="245" r="3.1" fill="#FFE0DA" opacity=".7"/>
+                        <circle cx="234" cy="237" r="10" fill="#F4C75C"/>
+                        <circle cx="158" cy="177" r="10" fill="#6FA8FF"/>
+                        <circle cx="204" cy="168" r="9" fill="#E25353"/>
+                    </g>
+                </svg>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main class="wrap">
+    <noscript>
+        Для списка версий нужен JavaScript. Можно открыть <a href="update.json">update.json</a> и скачать APK по ссылке из него.
+    </noscript>
+
+    <div class="status" id="status" role="status" aria-live="polite">
+        <span class="spinner" id="statusSpinner" aria-hidden="true"></span>
+        <span id="statusText">Загружаем список версий…</span>
+        <button type="button" id="retryBtn" hidden>Повторить</button>
+        <a id="manifestLink" href="update.json" hidden>Открыть update.json</a>
+    </div>
+
+    <section class="section" id="latestSection" hidden aria-labelledby="latestHeading">
+        <div class="section-head">
+            <div>
+                <p class="eyebrow">Для установки и обновления</p>
+                <h2 id="latestHeading">Последняя версия</h2>
+            </div>
+            <p>Рекомендуем скачать её. Установленный «Рассвет» 1.2.0 и новее тоже найдёт её сам.</p>
+        </div>
+
+        <article class="card latest-card">
+            <div class="latest-top">
+                <div>
+                    <span class="badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 6.2L20.5 11l-6.3 1.8L12 19l-2.2-6.2L3.5 11l6.3-1.8L12 3z"/></svg>
+                        Последняя версия
+                    </span>
+                    <h3 id="latestName">Рассвет</h3>
+                    <p class="meta" id="latestMeta"></p>
+                </div>
+                <div class="latest-action">
+                    <a class="btn btn-primary" id="latestDownload" href="update.json" download>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 4v11m0 0l-4-4m4 4l4-4"/>
+                            <path d="M5 19h14"/>
+                        </svg>
+                        <span id="latestDownloadText">Скачать APK</span>
+                    </a>
+                    <p class="action-note">APK · установка вручную или через приложение</p>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+            <h4 class="notes-title">Что нового</h4>
+            <div class="notes" id="latestNotes"></div>
+
+            <details class="details">
+                <summary>Технические детали и SHA-256</summary>
+                <dl class="facts">
+                    <div><dt>versionCode</dt><dd id="latestCode">—</dd></div>
+                    <div><dt>Минимальная версия Android</dt><dd id="latestMin">—</dd></div>
+                    <div><dt>Размер</dt><dd id="latestSizeDetail">—</dd></div>
+                    <div><dt>Опубликовано</dt><dd id="latestDateDetail">—</dd></div>
+                </dl>
+                <p class="hash-label">SHA-256</p>
+                <code class="hash-code" id="latestSha">—</code>
+            </details>
+        </article>
+    </section>
+
+    <section class="section" id="versionsSection" hidden aria-labelledby="versionsHeading">
+        <div class="section-head">
+            <div>
+                <p class="eyebrow">Архив</p>
+                <h2 id="versionsHeading">Предыдущие версии</h2>
+            </div>
+            <p>Каждая версия — отдельный APK. Выберите ту, которая нужна вам или вашему устройству.</p>
+        </div>
+        <div class="version-list" id="olderList"></div>
+        <div class="no-older" id="noOlder" hidden>Предыдущих версий пока нет — это первый опубликованный выпуск.</div>
+        <div class="notice" id="downgradeNote" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 8v5m0 3h.01"/>
+            </svg>
+            <span>Старые версии нужны, например, для установки на другое устройство. Android обычно не ставит старую версию поверх новой: может понадобиться удалить приложение. При удалении пропадут будильники и настройки.</span>
+        </div>
+    </section>
+
+    <section class="installation" aria-label="Как установить">
+        <div class="install-card">
+            <h3>Установить впервые</h3>
+            <p>Скачайте последнюю версию, откройте APK и разрешите установку из этого источника, если Android спросит.</p>
+            <p>Приложение проверит и сохранит ваши будильники только на телефоне. Интернет ему нужен лишь для проверки обновлений.</p>
+        </div>
+        <div class="install-card">
+            <h3>Обновить уже установленный «Рассвет»</h3>
+            <p>Откройте «Рассвет» → шестерёнка → <b>Обновления</b> → <b>Проверить обновления</b>. Приложение найдёт последнюю версию, проверит SHA-256 и подпись и запустит системный установщик.</p>
+            <p>В версии 1.2.0 и новее адрес уже встроен. Если у вас 1.1.0, один раз вставьте в это поле адрес <code>https://donatellobo2012-eng.github.io/rassvet-updates/update.json</code>.</p>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="wrap">
+        «Рассвет» · <a href="update.json">update.json</a> · <a href="https://github.com/donatellobo2012-eng/rassvet-updates" target="_blank" rel="noopener">репозиторий на GitHub</a>
+    </div>
+</footer>
+
+<template id="versionTemplate">
+    <article class="card version-card">
+        <div class="version-row">
+            <div>
+                <h3>Рассвет <span data-field="versionName"></span></h3>
+                <p class="meta" data-field="meta"></p>
+            </div>
+            <div class="version-action">
+                <a class="btn btn-secondary" data-field="download" download>Скачать APK</a>
+                <p class="action-note" data-field="sizeNote"></p>
+            </div>
+        </div>
+        <details class="details">
+            <summary data-field="notesSummary">Что нового</summary>
+            <div class="notes" data-field="notes"></div>
+        </details>
+        <details class="details">
+            <summary>Технические детали и SHA-256</summary>
+            <dl class="facts">
+                <div><dt>versionCode</dt><dd data-field="versionCode"></dd></div>
+                <div><dt>Минимальная версия Android</dt><dd data-field="minSdk"></dd></div>
+                <div><dt>Размер</dt><dd data-field="size"></dd></div>
+                <div><dt>Опубликовано</dt><dd data-field="date"></dd></div>
+            </dl>
+            <p class="hash-label">SHA-256</p>
+            <code class="hash-code" data-field="sha"></code>
+        </details>
+    </article>
+</template>
+
+<script>
+    (function () {
+        "use strict";
+
+        var statusBox = document.getElementById("status");
+        var statusText = document.getElementById("statusText");
+        var statusSpinner = document.getElementById("statusSpinner");
+        var retryButton = document.getElementById("retryBtn");
+        var manifestLink = document.getElementById("manifestLink");
+        var latestSection = document.getElementById("latestSection");
+        var latestName = document.getElementById("latestName");
+        var latestMeta = document.getElementById("latestMeta");
+        var latestNotes = document.getElementById("latestNotes");
+        var latestDownload = document.getElementById("latestDownload");
+        var latestDownloadText = document.getElementById("latestDownloadText");
+        var latestCode = document.getElementById("latestCode");
+        var latestMin = document.getElementById("latestMin");
+        var latestSizeDetail = document.getElementById("latestSizeDetail");
+        var latestDateDetail = document.getElementById("latestDateDetail");
+        var latestSha = document.getElementById("latestSha");
+        var versionsSection = document.getElementById("versionsSection");
+        var olderList = document.getElementById("olderList");
+        var noOlder = document.getElementById("noOlder");
+        var downgradeNote = document.getElementById("downgradeNote");
+        var versionTemplate = document.getElementById("versionTemplate");
+
+        var ANDROID_NAMES = {
+            23: "Android 6.0+",
+            24: "Android 7.0+",
+            25: "Android 7.1+",
+            26: "Android 8.0+",
+            27: "Android 8.1+",
+            28: "Android 9+",
+            29: "Android 10+",
+            30: "Android 11+",
+            31: "Android 12+",
+            32: "Android 12L+",
+            33: "Android 13+",
+            34: "Android 14+",
+            35: "Android 15+",
+            36: "Android 16+",
+            37: "Android 17+"
+        };
+
+        function setStatus(message, error) {
+            statusBox.hidden = false;
+            statusBox.classList.toggle("is-error", Boolean(error));
+            statusSpinner.hidden = Boolean(error);
+            retryButton.hidden = !error;
+            manifestLink.hidden = !error;
+            statusText.textContent = message;
+        }
+
+        function normalizeRelease(raw) {
+            if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+                return null;
+            }
+            var versionCode = Number(raw.versionCode);
+            if (!Number.isInteger(versionCode) || versionCode < 1) {
+                return null;
+            }
+            var versionName = typeof raw.versionName === "string" ? raw.versionName.trim() : "";
+            if (!versionName) {
+                return null;
+            }
+            var apkRef = typeof raw.apkUrl === "string" ? raw.apkUrl.trim() : "";
+            if (!apkRef) {
+                return null;
+            }
+            var downloadUrl;
+            try {
+                downloadUrl = new URL(apkRef, window.location.href);
+            } catch (error) {
+                return null;
+            }
+            if (downloadUrl.protocol !== "https:" && downloadUrl.protocol !== "http:") {
+                return null;
+            }
+            var sha256 = typeof raw.sha256 === "string" ? raw.sha256.trim().toLowerCase() : "";
+            if (!/^[0-9a-f]{64}$/.test(sha256)) {
+                return null;
+            }
+            var size = Number(raw.size);
+            if (!Number.isSafeInteger(size) || size <= 0) {
+                size = null;
+            }
+            var minSdk = Number(raw.minSdk);
+            if (!Number.isInteger(minSdk) || minSdk < 1) {
+                minSdk = 23;
+            }
+            var notes = typeof raw.notes === "string" ? raw.notes.trim() : "";
+            var publishedAt = typeof raw.publishedAt === "string" ? raw.publishedAt.trim() : "";
+            var fileName = "";
+            try {
+                fileName = decodeURIComponent(downloadUrl.pathname.split("/").pop() || "");
+            } catch (error) {
+                fileName = "";
+            }
+            return {
+                versionCode: versionCode,
+                versionName: versionName,
+                downloadUrl: downloadUrl.href,
+                fileName: fileName || ("Rassvet-" + versionName + ".apk"),
+                sha256: sha256,
+                size: size,
+                minSdk: minSdk,
+                notes: notes,
+                publishedAt: publishedAt
+            };
+        }
+
+        function collectReleases(data) {
+            var source = [data];
+            if (data && Array.isArray(data.history)) {
+                source = source.concat(data.history);
+            }
+            var seen = {};
+            var releases = [];
+            for (var i = 0; i < source.length; i++) {
+                var release = normalizeRelease(source[i]);
+                if (!release || seen[release.versionCode]) {
+                    continue;
+                }
+                seen[release.versionCode] = true;
+                releases.push(release);
+            }
+            releases.sort(function (a, b) {
+                return b.versionCode - a.versionCode;
+            });
+            return releases;
+        }
+
+        function formatBytes(bytes) {
+            if (!bytes) {
+                return "размер уточняется";
+            }
+            if (bytes < 1024) {
+                return bytes + " Б";
+            }
+            var units = ["КБ", "МБ", "ГБ"];
+            var value = bytes;
+            var unit = "Б";
+            for (var i = 0; i < units.length; i++) {
+                value = value / 1024;
+                unit = units[i];
+                if (value < 1024 || i === units.length - 1) {
+                    break;
+                }
+            }
+            return new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 1 }).format(value) + " " + unit;
+        }
+
+        function formatDate(value) {
+            if (!value) {
+                return "дата не указана";
+            }
+            var date = new Date(value);
+            if (Number.isNaN(date.getTime())) {
+                return "дата не указана";
+            }
+            return new Intl.DateTimeFormat("ru-RU", {
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            }).format(date);
+        }
+
+        function androidName(minSdk) {
+            return ANDROID_NAMES[minSdk] || ("Android API " + minSdk + "+");
+        }
+
+        function metaLine(release) {
+            var parts = ["versionCode " + release.versionCode];
+            parts.push(formatDate(release.publishedAt));
+            parts.push(androidName(release.minSdk));
+            if (release.size) {
+                parts.push(formatBytes(release.size));
+            }
+            return parts.join(" · ");
+        }
+
+        function fillNotes(container, notes) {
+            container.textContent = "";
+            var text = notes || "Улучшения и исправления.";
+            var paragraphs = text.split(/\n+/);
+            for (var i = 0; i < paragraphs.length; i++) {
+                var line = paragraphs[i].trim();
+                if (!line) {
+                    continue;
+                }
+                var paragraph = document.createElement("p");
+                paragraph.textContent = line;
+                container.appendChild(paragraph);
+            }
+        }
+
+        function configureDownload(link, release, text) {
+            link.href = release.downloadUrl;
+            link.setAttribute("download", release.fileName);
+            link.textContent = text;
+        }
+
+        function renderLatest(release) {
+            latestName.textContent = "Рассвет " + release.versionName;
+            latestMeta.textContent = metaLine(release);
+            fillNotes(latestNotes, release.notes);
+            latestDownload.href = release.downloadUrl;
+            latestDownload.setAttribute("download", release.fileName);
+            latestDownloadText.textContent =
+                "Скачать APK" + (release.size ? " · " + formatBytes(release.size) : "");
+            latestCode.textContent = String(release.versionCode);
+            latestMin.textContent = androidName(release.minSdk);
+            latestSizeDetail.textContent = release.size ? formatBytes(release.size) : "размер уточняется";
+            latestDateDetail.textContent = formatDate(release.publishedAt);
+            latestSha.textContent = release.sha256;
+            latestSection.hidden = false;
+        }
+
+        function renderOlder(releases) {
+            olderList.textContent = "";
+            var older = releases.slice(1);
+            noOlder.hidden = older.length > 0;
+            downgradeNote.hidden = older.length === 0;
+            for (var i = 0; i < older.length; i++) {
+                var release = older[i];
+                var fragment = versionTemplate.content.cloneNode(true);
+                fragment.querySelector('[data-field="versionName"]').textContent = release.versionName;
+                fragment.querySelector('[data-field="meta"]').textContent = metaLine(release);
+                var download = fragment.querySelector('[data-field="download"]');
+                configureDownload(download, release, "Скачать " + release.versionName);
+                fragment.querySelector('[data-field="sizeNote"]').textContent = release.size
+                    ? "APK · " + formatBytes(release.size)
+                    : "APK";
+                fragment.querySelector('[data-field="notesSummary"]').textContent =
+                    "Что нового в " + release.versionName;
+                fillNotes(fragment.querySelector('[data-field="notes"]'), release.notes);
+                fragment.querySelector('[data-field="versionCode"]').textContent = String(release.versionCode);
+                fragment.querySelector('[data-field="minSdk"]').textContent = androidName(release.minSdk);
+                fragment.querySelector('[data-field="size"]').textContent =
+                    release.size ? formatBytes(release.size) : "размер уточняется";
+                fragment.querySelector('[data-field="date"]').textContent = formatDate(release.publishedAt);
+                fragment.querySelector('[data-field="sha"]').textContent = release.sha256;
+                olderList.appendChild(fragment);
+            }
+            versionsSection.hidden = false;
+        }
+
+        function showError(error) {
+            latestSection.hidden = true;
+            versionsSection.hidden = true;
+            setStatus(
+                "Не удалось загрузить список версий. Проверьте подключение к интернету и попробуйте ещё раз."
+                + (error && error.message ? " (" + error.message + ")" : ""),
+                true
+            );
+        }
+
+        function loadReleases() {
+            latestSection.hidden = true;
+            versionsSection.hidden = true;
+            setStatus("Загружаем список версий…", false);
+            var requestUrl = "update.json?t=" + Date.now();
+            fetch(requestUrl, { cache: "no-store" })
+                .then(function (response) {
+                    if (!response.ok) {
+                        throw new Error("HTTP " + response.status);
+                    }
+                    return response.json();
+                })
+                .then(function (data) {
+                    var releases = collectReleases(data);
+                    if (!releases.length) {
+                        throw new Error("в update.json нет подходящих версий");
+                    }
+                    statusBox.hidden = true;
+                    renderLatest(releases[0]);
+                    renderOlder(releases);
+                    document.title = "Рассвет " + releases[0].versionName + " — скачать APK";
+                })
+                .catch(showError);
+        }
+
+        retryButton.addEventListener("click", loadReleases);
+        loadReleases();
+    })();
+</script>
+</body>
+</html>
